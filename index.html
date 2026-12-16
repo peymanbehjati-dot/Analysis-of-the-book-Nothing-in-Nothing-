@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>هیچ در هیچ — تحلیل جامع مجموعه شعر و نثر پیمان بهجتی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces (Dark / Black Theme) */
+      --background: #0d0d0d;
+      --surface-container-low: #151515;
+      --surface-container: #1f1f1f;
+      --surface-container-high: #2a2a2a;
+
+      /* Ink */
+      --on-surface: #f2f2f2;
+      --on-surface-variant: #b8b8b8;
+
+      /* Rules */
+      --outline: #d4af37;
+      --outline-variant: #3a3a3a;
+
+      /* Accents */
+      --primary: #e0526a;
+      --on-primary: #0d0d0d;
+      --primary-container: #38161d;
+      --on-primary-container: #ffd9df;
+      --secondary: #7ab893;
+      --secondary-container: #1b2e23;
+      --tertiary: #d4af37;
+      --error: #f26b5b;
+      --on-error: #0d0d0d;
+
+      /* Semantic */
+      --positive: #7ab893;
+      --warning: #e0a84b;
+      --focus: #e0526a;
+
+      /* Data series */
+      --data-1: #e0526a;
+      --data-2: #7ab893;
+      --data-3: #d4af37;
+      --data-4: #6fa3d2;
+      --data-context: #555555;
+
+      /* Fonts (RTL Persian + Sonnet literary pairing) */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'Vazirmatn', 'Crimson Pro', sans-serif;
+      --font-label: 'Vazirmatn', 'Cormorant Garamond', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(0 0 0 / 0.65);
+      --focus-ring: 2px solid var(--focus);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      box-shadow: var(--paper-vignette);
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .muted-ink {
+      color: var(--on-surface-variant);
+    }
+
+    /* Sonnet Defining Treatments */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+    }
+    .ruled {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+    }
+    .section-head {
+      text-align: center;
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+    }
+    .section-head .section-subtitle {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 52ch;
+    }
+
+    .verse {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.38rem);
+      line-height: 1.9;
+      color: var(--secondary);
+      border-inline-start: var(--gilt-rule);
+      padding-inline-start: var(--space-lg);
+      padding-block: var(--space-xs);
+      max-width: 44ch;
+      white-space: pre-line;
+    }
+    .verse-source {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Opening Hero */
+    .hero-head {
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      margin-top: -0.75rem;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--gilt-rule-soft);
+    }
+    .hero-head h1 {
+      font-size: var(--display-size);
+      line-height: 1.12;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      line-height: 1.6;
+    }
+
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-top: var(--space-lg);
+    }
+    .cover-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      border: var(--gilt-rule);
+    }
+
+    .dossier-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+    }
+    .meta-cell {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+    .meta-cell .meta-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .meta-cell .meta-val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .meta-cell .meta-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .author-motto {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+      color: var(--secondary);
+      border-inline-start: var(--gilt-rule);
+      padding-inline-start: var(--space-md);
+      line-height: 1.7;
+    }
+
+    /* Centered TOC strip with middots */
+    .contents-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+      font-size: var(--label-size);
+    }
+    .contents-nav a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .contents-nav a:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .middot {
+      color: var(--outline);
+      user-select: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background-color: transparent;
+      color: var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Tag */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.75rem;
+      font-size: var(--label-size);
+      font-weight: 500;
+      background-color: transparent;
+    }
+
+    /* Interactive Slide Viewer */
+    .deck-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .deck-shell.deck-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background-color: var(--background);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      align-content: start;
+      box-shadow: var(--paper-vignette);
+    }
+    .deck-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-sm);
+    }
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .deck-counter {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      padding-inline: var(--space-sm);
+    }
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .slide-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .slide-tab:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .slide-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .slide-stage {
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      min-height: 440px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .slide-progress-track {
+      height: 3px;
+      background-color: var(--outline-variant);
+      width: 100%;
+    }
+    .slide-progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .slide-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.9fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl);
+      align-items: center;
+      animation: slideFade var(--dur-long) var(--ease-out);
+    }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-text {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slide-text h3 {
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .slide-points {
+      margin: 0;
+      padding-inline-start: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .slide-points li {
+      color: var(--on-surface);
+    }
+    .slide-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--space-md);
+      border: var(--gilt-rule-soft);
+      background-color: var(--background);
+    }
+    .slide-visual svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    /* Narrative Chapters */
+    .chapter {
+      display: grid;
+      gap: var(--space-xl);
+      padding-block: var(--space-md);
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chapter-prose {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+    .opening-lead::first-line {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .artwork-frame {
+      border: var(--gilt-rule-soft);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .artwork-frame svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Anchors inside Chapters */
+    .interactive-panel {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .panel-header h3 {
+      font-size: var(--subhead-size);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Roll call table */
+    .ledger-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ledger-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+      background-color: var(--surface-container-low);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .ledger-item.is-dimmed {
+      opacity: 0.3;
+    }
+    .ledger-status-absent {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .ledger-status-present {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    /* Comparison Dual Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .ruled-card {
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule-soft);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .ruled-card h3 {
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    /* Thematic Matrix & Poem Archive */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .matrix-table-wrap {
+      overflow-x: auto;
+    }
+    table.poem-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+    table.poem-matrix th,
+    table.poem-matrix td {
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      border-bottom: var(--gilt-rule-soft);
+    }
+    table.poem-matrix th {
+      font-weight: 600;
+      color: var(--primary);
+      border-bottom: var(--gilt-rule);
+    }
+    table.poem-matrix td:first-child,
+    table.poem-matrix th:first-child {
+      text-align: start;
+      padding-inline-start: var(--space-sm);
+    }
+    .matrix-row-btn {
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-align: start;
+      padding: var(--space-xs);
+      min-height: 44px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .matrix-row-btn:hover {
+      color: var(--primary);
+    }
+    tr.matrix-active {
+      background-color: var(--surface-container);
+    }
+    .dot-mark {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+    .dot-empty {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .detail-box {
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .detail-box h3 {
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      color: var(--primary);
+    }
+
+    /* TOC Index List */
+    .toc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .section-head--compact {
+      border-bottom: none;
+      margin-bottom: var(--space-sm);
+      padding-bottom: 0;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 820px) {
+      .hero-showcase,
+      .slide-body,
+      .chapter-grid,
+      .matrix-layout {
+        grid-template-columns: 1fr;
+      }
+      .slide-visual {
+        order: -1;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .gilt-frame {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .slide-body {
+        padding: var(--space-md);
+      }
+      .deck-toolbar {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING BOOK DOSSIER & COVER -->
+    <section class="gilt-frame" aria-labelledby="book-title">
+      <div class="hero-head">
+        <p class="hero-lede">واکاوی و تحلیل کتاب <strong style="color: var(--primary); font-size: 1.35em; font-weight: 700;">هیچ در هیچ</strong> به قلم پیمان بهجتی<br>شامل سروده‌ها و قطعات ادبی و اجتماعی<br>و مفهوم «هیچ» از دیدگاه شاعر</p>
+        <figure style="margin: var(--space-md) auto 0; display: grid; gap: var(--space-xs); justify-items: center;">
+          <img src="https://s19.picofile.com/file/8438052392/IMG_20210520_193313_458.jpg" alt="تصویر واقعی جلد کتاب هیچ در هیچ" style="width: 100%; max-width: 260px; height: auto; display: block; border: var(--gilt-rule);">
+          <figcaption class="muted-ink" style="font-size: var(--label-size);">تصویر کتاب</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="dossier-panel">
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <span class="meta-label">شاعر و نویسنده</span>
+              <span class="meta-val">پیمان بهجتی</span>
+              <span class="meta-note">متولد ۱۳۶۶</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">مشخصات نشر</span>
+              <span class="meta-val">نشر گنجور، ۱۴۰۰</span>
+              <span class="meta-note">۷۹ صفحه · چاپ اول (۱۰۰۰ نسخه)</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">شابک و رده‌بندی</span>
+              <span class="meta-val"><bdi dir="ltr">978-622-7621-69-3</bdi></span>
+              <span class="meta-note">شعر و قطعات ادبی معاصر (<bdi dir="ltr">8فا62/1</bdi>)</span>
+            </div>
+          </div>
+
+          <blockquote class="author-motto">
+            «این مرد از قانون جنگل بیزار است؛ قانونی که می‌گوید بخور تا خورده نشی…»
+            <span class="verse-source">یادداشت معرفی شاعر در پایگاه شعرناب</span>
+          </blockquote>
+
+          <p class="muted-ink">
+            «هیچ در هیچ» در سال ۱۴۰۰ در قالب شعر نیمائی، غزل، دوبیتی و دل‌نوشته‌های کوتاه منتشر شده است. درون‌مایه این دفتر بر دو ستون اصلی استوار است: نقد صریح نابرابری و ابتذال اخلاقی جامعه از یک سو، و واکاوی عواطف انسانِ گم‌شده در شتاب زندگی ماشینی از سوی دیگر.
+          </p>
+        </div>
+      </div>
+
+      <nav class="contents-nav" aria-label="فهرست بخش‌های صفحه">
+        <a href="#slide-viewer">نمایشگر اسلایدی</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#axis-social">نقد اجتماعی</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#axis-nothingness">مفهوم «هیچ»</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#axis-mind-heart">نبرد عقل و دل</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#axis-loneliness">تنهایی در جمع</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#axis-silence">کارکرد سکوت</a>
+        <span class="middot" aria-hidden="true">·</span>
+        <a href="#thematic-atlas">اطلس اشعار</a>
+      </nav>
+    </section>
+
+    <!-- INTERACTIVE SLIDE VIEWER -->
+    <section id="slide-viewer" class="deck-shell" aria-labelledby="deck-heading">
+      <div class="section-head">
+        <span class="kicker">ارائه تعاملی هفت‌مرحله‌ای</span>
+        <h2 id="deck-heading">نمایشگر اسلایدی تحلیل «هیچ در هیچ»</h2>
+        <p class="section-subtitle">مرور فشرده محورهای پنج‌گانه و شواهد متنی کتاب با کلیدهای جهت‌نما یا دکمه‌های کنترل</p>
+      </div>
+
+      <div id="deck-container" class="deck-shell">
+        <div class="deck-toolbar">
+          <div class="deck-controls">
+            <button type="button" id="btn-prev-slide" class="btn" onclick="changeSlide(-1)">اسلاید قبلی</button>
+            <span id="slide-counter" class="deck-counter" aria-live="polite">۱ / ۷</span>
+            <button type="button" id="btn-next-slide" class="btn btn-primary" onclick="changeSlide(1)">اسلاید بعدی</button>
+          </div>
+          <div class="deck-controls">
+            <button type="button" id="btn-fullscreen-slide" class="btn" onclick="toggleDeckFullscreen()">حالت تمام‌صفحه</button>
+          </div>
+        </div>
+
+        <div id="slide-tabs" class="slide-tabs" role="tablist" aria-label="فهرست اسلایدها"></div>
+
+        <article id="slide-stage" class="slide-stage" aria-live="polite">
+          <div class="slide-progress-track">
+            <div id="slide-progress-fill" class="slide-progress-fill" style="width: 14.28%;"></div>
+          </div>
+          <div id="slide-body" class="slide-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AXIS 1: SOCIAL CRITICISM -->
+    <section id="axis-social" class="chapter reveal" aria-labelledby="social-heading">
+      <div class="section-head">
+        <span class="kicker">محور نخست تحلیل</span>
+        <h2 id="social-heading">نقد اجتماعی: شورش علیه «قانون جنگل»</h2>
+        <p class="section-subtitle">گذار از شعارهای انتزاعی به ثبت عریان فقر، فریب و زوال اخلاقی در روزمرگی شهر</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-prose">
+          <p class="opening-lead">
+            نقد اجتماعی در اشعار پیمان بهجتی از موضعی خودمانی و بی‌تکلف شکل می‌گیرد. شاعری که در معرفی خود تصریح می‌کند «از قانون جنگل بیزار است»، در شعرهایش مستقیماً به سراغ صحنه‌های ملموس آسیب‌های اجتماعی می‌رود: کودکان زباله‌گرد در شعر «حاج آقا»، غیبت عدالت در کلاس درس جامعه، و فرسایش انسانیت در مناسبات روزمره.
+          </p>
+          <p>
+            در شعر «هنر امروز»، او معیار قهرمانی و هنر را از آفرینش زیبایی‌شناختی صرف به «حفظ انسانیت» در محیطی غیرانسانی تغییر می‌دهد. از نگاه بهجتی، وقتی محیط پیرامون به قانون بقا و دریدن تن داده است، صرفِ «انسان باقی ماندن» دشوارترین کنش اخلاقی و اجتماعی است.
+          </p>
+          <blockquote class="verse">
+            هنر اصلیِ امروزِ ما
+            زندگی کردن در کنار کسانی است که بویی از انسانیت نبرده‌اند
+            و تو کماکان انسان باقی مانده‌ای
+            <span class="verse-source">شعر «هنر امروز» — کتاب هیچ در هیچ</span>
+          </blockquote>
+          <blockquote class="verse">
+            کمی آن‌سوتر کودکی خردسال، با کیسه‌ای بر دوشش در میان انبوهی از زباله‌ها، دنبال تکه نانی می‌گردد…
+            <span class="verse-source">گزیده شعر نیمائی «حاج آقا» — دفتر هیچ در هیچ</span>
+          </blockquote>
+        </div>
+
+        <div class="artwork-frame">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <rect x="20" y="20" width="220" height="220" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="130" y1="42" x2="130" y2="215" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <line x1="78" y1="215" x2="182" y2="215" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="55" y1="88" x2="205" y2="56" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="55" y1="88" x2="40" y2="145" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="55" y1="88" x2="70" y2="145" stroke="var(--outline)" stroke-width="1"/>
+            <path d="M 35 145 Q 55 165 75 145 Z" fill="var(--secondary)"/>
+            <line x1="205" y1="56" x2="190" y2="112" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="205" y1="56" x2="220" y2="112" stroke="var(--outline)" stroke-width="1"/>
+            <path d="M 185 112 Q 205 132 225 112 Z" fill="var(--primary)"/>
+            <circle cx="130" cy="72" r="5" fill="var(--outline)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3>دفتر حضور و غیاب اجتماعی</h3>
+            <p class="muted-ink">معلم وارد کلاس شد، دفتر حضور غیابش را باز کرد و یک‌به‌یک خواند…</p>
+          </div>
+          <div class="filter-row" role="group" aria-label="پالایش دفتر حضور و غیاب">
+            <button type="button" class="btn btn-active" id="rc-all" onclick="filterRollCall('all')">همه مفاهیم (۸)</button>
+            <button type="button" class="btn" id="rc-absent" onclick="filterRollCall('absent')">غایبان آرمانی (۳)</button>
+            <button type="button" class="btn" id="rc-present" onclick="filterRollCall('present')">حاضران بحرانی (۵)</button>
+          </div>
+        </div>
+        <div id="rollcall-grid" class="ledger-list"></div>
+      </div>
+    </section>
+
+    <!-- AXIS 2: CONCEPT OF NOTHINGNESS -->
+    <section id="axis-nothingness" class="chapter reveal" aria-labelledby="nothingness-heading">
+      <div class="section-head">
+        <span class="kicker">محور دوم تحلیل</span>
+        <h2 id="nothingness-heading">مفهوم «هیچ» در دفتر شعر: هبوطِ زمینی و گم‌شدگی در ماشین</h2>
+        <p class="section-subtitle">چرا نام کتاب «هیچ در هیچ» است و نسبت آن با شعرهای «هبوطیان»، «بیهودگی» و «کوچکِ بزرگ» چیست؟</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-prose">
+          <p class="opening-lead">
+            ترکیب «هیچ در هیچ» بیش از آنکه صرفاً بیانیه‌ای از پوچ‌گرایی فلسفی باشد، توصیف تودرتویی از تنگنای وجودی انسان معاصر است؛ انسانی که میان چرخ‌دنده‌های زندگی ماشینی احساساتش را فراموش کرده و زمین را نه منزلگاه، که تبعیدگاه می‌بیند. وجود عنوان‌هایی چون «بیهودگی» در فهرست کتاب و شعر صریح «هبوطیان» این خوانش را تأیید می‌کند.
+          </p>
+          <p>
+            با این حال، «هیچ» در شعر بهجتی بن‌بست مطلق نیست؛ او در «لبخندِ معنادار» معادلهٔ عقلِ رسمی و دیوانگی را به سخره می‌گیرد و در «کوچکِ بزرگ» راه بازگشت به ریشهٔ زیستن را در دست گرفتن دستِ «کودک درون» معرفی می‌کند تا فرد زیر آوارِ بزرگیِ تحمیلی و جدیت ماشینی فرو نریزد.
+          </p>
+          <blockquote class="verse">
+            و انسان‌ها هبوطیانی هستند
+            که تبعیدگاهشان زمین است
+            زمینی که در آن امیدی به پرواز و رهایی نیست
+            و دیگر محکوم شده‌ای به زمینی بودن
+            <span class="verse-source">شعر «هبوطیان» — کتاب هیچ در هیچ</span>
+          </blockquote>
+          <div class="card-grid">
+            <div class="ruled-card">
+              <h3>وارونگی عقل و جنون</h3>
+              <p class="verse">درد آن زمان بیش گشت که خود را عاقل پنداشتند و گفتند ما دیوانه‌ایم!…</p>
+              <span class="verse-source">شعر نیمائی «لبخندِ معنادار»</span>
+            </div>
+            <div class="ruled-card">
+              <h3>پناهگاه کودک درون</h3>
+              <p class="verse">بزرگ باش، بزرگ بیاندیش و بزرگ‌منشانه رفتار کن؛ اما گاهی هم دستِ کودک درونت را بگیر و با او بازی کن…</p>
+              <span class="verse-source">قطعه «کوچکِ بزرگ»</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="artwork-frame">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="130" r="95" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <circle cx="130" cy="130" r="70" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="130" cy="130" r="45" fill="none" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <circle cx="130" cy="130" r="18" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+            <line x1="35" y1="210" x2="225" y2="210" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M 92 128 Q 112 96 130 128 Q 148 96 168 128" fill="none" stroke="var(--secondary)" stroke-width="1.6"/>
+            <circle cx="130" cy="130" r="3" fill="var(--primary)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 3: BATTLE OF MIND AND HEART -->
+    <section id="axis-mind-heart" class="chapter reveal" aria-labelledby="mind-heart-heading">
+      <div class="section-head">
+        <span class="kicker">محور سوم تحلیل</span>
+        <h2 id="mind-heart-heading">نبرد عقل و دل عاشقانه: طغیان اندامِ بی‌منطق</h2>
+        <p class="section-subtitle">از خشمِ زیست‌شناختی علیه تپش قلب تا پذیرش مسئولیت خطاهای عاشقانه و حسرتِ خوابِ بی‌غم</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-prose">
+          <p class="opening-lead">
+            در بخش عاشقانه «هیچ در هیچ»، راوی با خودِ عاقلش وارد مجادله‌ای بی‌پایان می‌شود. در شعر «نبرد عقل و دل»، شاعر با لحنی کمیک-تراژیک بر سر قلبش فریاد می‌زند که تنها به وظیفه فیزیولوژیک خود یعنی خون‌رسانی بسنده کند و در تصمیم‌های زندگی دخالت نورزد؛ اما سرانجام به شکستِ منطق اعتراف می‌کند: «قلب است و منطق ندارد».
+          </p>
+          <p>
+            این دوگانگی در نثر تغزلی دیگر کتاب نیز اوج می‌گیرد؛ جایی که عقل با خونسردی حکم به رفتن معشوق می‌دهد، اما «دل» با شکستن قرار و قول، عاشق را به جنون می‌کشاند. با این همه، بهجتی در «دوست داشته شدن» اجازه نمی‌دهد شکست عاطفی تماماً به پای «قسمت» نوشته شود و خواننده را با تلنگری اخلاقی روبه‌رو می‌کند: «قصورت را پای تقدیر نگذار».
+          </p>
+        </div>
+
+        <div class="artwork-frame">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <rect x="40" y="40" width="180" height="180" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <polygon points="130,38 212,130 130,222 48,130" fill="none" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <path d="M 130 185 C 75 150 62 105 92 84 C 110 72 126 88 130 100 C 134 88 150 72 168 84 C 198 105 185 150 130 185 Z" fill="none" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="130" y1="30" x2="130" y2="230" stroke="var(--outline)" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <circle cx="130" cy="130" r="5" fill="var(--secondary)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3>سه‌گانه ستیز و تسلیم عقل و دل</h3>
+            <p class="muted-ink">مراحل تحول نگاه شاعر به رابطه منطق، دلدادگی و مسئولیت‌پذیری را انتخاب کنید</p>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="مراحل نبرد عقل و دل">
+            <button type="button" class="btn btn-active" id="mh-tab-0" onclick="selectMindHeart(0)">۱. توبیخ قلب</button>
+            <button type="button" class="btn" id="mh-tab-1" onclick="selectMindHeart(1)">۲. شکست منطق</button>
+            <button type="button" class="btn" id="mh-tab-2" onclick="selectMindHeart(2)">۳. نقد تقدیر</button>
+            <button type="button" class="btn" id="mh-tab-3" onclick="selectMindHeart(3)">۴. حسرت بی‌غمی</button>
+          </div>
+        </div>
+        <div id="mind-heart-stage" class="detail-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- AXIS 4: LONELINESS IN A CROWD -->
+    <section id="axis-loneliness" class="chapter reveal" aria-labelledby="loneliness-heading">
+      <div class="section-head">
+        <span class="kicker">محور چهارم تحلیل</span>
+        <h2 id="loneliness-heading">تجربه تنهایی در میان جمع: غریبه‌ای در مرکز همهمه</h2>
+        <p class="section-subtitle">بازتعریف «غربت» نه به عنوان دوری جغرافیایی، بلکه به عنوان بی‌هم‌زبانی در آشناترین جمع‌ها</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-prose">
+          <p class="opening-lead">
+            یکی از دقیق‌ترین لایه‌های روانشناختی در کتاب «هیچ در هیچ»، تعریف تازه شاعر از «غربت» و «تنهایی» است. در تصور عمومی، غریب کسی است که در شهری بیگانه روزگار می‌گذراند؛ اما بهجتی در شعر «غربت» این جغرافیا را به درون شهر و دیار خودِ انسان بازمی‌گرداند: حضور در میان همهمه آدم‌ها بدون یافتن «دیده‌ای آشنا».
+          </p>
+          <p>
+            این تجربه در قطعه درخشان «فریادی بی‌صدا» ابعاد عمیق‌تری می‌یابد: فرد نه حاشیه‌نشینِ جمع است و نه طردشده؛ چه بسا خودِ او «پایه اصلی» و «گردانندهٔ جمع» باشد که میان خنده‌ها و گفتگوها ناگهان مکث می‌کند و به نقطه‌ای خیره می‌شود. در کنار آن، غزل «کورم ولی بینا» نیز به همین شکاف ادراکی میانِ دیدنِ ظاهری و نادیده گرفته شدنِ درون اشاره دارد.
+          </p>
+          <div class="card-grid">
+            <div class="ruled-card">
+              <h3>غربتِ بومی</h3>
+              <p class="verse">غربت آن است که در شهر و دیار خویش
+در میان همهمه‌ی آدم‌ها
+دیده‌ای آشنا نیست در نظرت
+غریب آن است که وجودش پیداست ولی
+دیر زمانیست رفته باشد از یاد
+آدمی در شهر خودش هم غریب است گاهی…</p>
+              <span class="verse-source">شعر «غربت» — کتاب هیچ در هیچ</span>
+            </div>
+            <div class="ruled-card">
+              <h3>مکثِ گرداننده جمع</h3>
+              <p class="verse">همه در حال صحبت و خندیدن هستند اما تو فقط نظاره‌گری
+اتفاقاً ممکن است پایه‌ی اصلی این جمع خود تو باشی
+یا ممکن است گرداننده‌ی جمع باشی که ناگهان
+برای چند لحظه مکث کنی
+خیره شوی به یک نقطه و همه چیز را بی‌صدا ببینی
+مدلش فرق دارد، اما به نظر من این هم یک نوع تنهایی است
+تنها بودن در جمع، تنها بودن با تمام آدم‌های نزدیکت…</p>
+              <span class="verse-source">قطعه «فریادی بی‌صدا» — کتاب هیچ در هیچ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="artwork-frame">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="48" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="188" cy="72" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="212" cy="130" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="188" cy="188" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="130" cy="212" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="72" cy="188" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="48" cy="130" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="72" cy="72" r="10" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+            <circle cx="130" cy="130" r="46" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="130" cy="130" r="14" fill="var(--primary)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 5: FUNCTION OF SILENCE -->
+    <section id="axis-silence" class="chapter reveal" aria-labelledby="silence-heading">
+      <div class="section-head">
+        <span class="kicker">محور پنجم تحلیل</span>
+        <h2 id="silence-heading">کارکرد سکوت: زبانِ ناگفته‌ها و فاصلهٔ محترمانه</h2>
+        <p class="section-subtitle">سکوت در جهان بهجتی تهی از معنا نیست؛ هم ترجمانِ اندوه است، هم چشم‌خوانیِ عاشقانه و هم سپرِ حفظ زیبایی</p>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-prose">
+          <p class="opening-lead">
+            در اشعار پیمان بهجتی، سکوت سه کارکرد متمایز و مکمل دارد. نخست، در قطعه «فریادی بی‌صدا»، سکوت در ردیف «فریاد»، «اشک» و «قلم» به عنوان یکی از چهار شیوه بنیادین بیان اندوه معرفی می‌شود؛ یعنی سکوت خود نوعی کنش بیانی و فریادی خاموش است آن‌گاه که «هیچ جمله‌ای نباشد که احوالت را وصف کند».
+          </p>
+          <p>
+            دوم، در شعر «از نگاهم تو بخوان»، سکوت از حنجره به چشم منتقل می‌شود: «کلماتی از جنس سکوت» که بار گفتن ناگفته‌های دشوار عشق و جنون را بر دوش می‌کشند. و سوم، در قطعه تأمل‌برانگیزِ پیوست همین صفحه، سکوت صورتِ «فاصله‌گیریِ آگاهانه» به خود می‌گیرد: عقب ایستادن و تنها از دور تماشا کردن برای آنکه ارزش و زیبایی یک انسان، چیز یا مکان در هیاهوی نزدیک‌شدن مخدوش نشود.
+          </p>
+          <blockquote class="verse">
+            تو مرا گفتی
+            از چشمانت بخوانم آنچه نمی‌گویی را
+            من چه بخوانم که نگاهت حرف‌ها دارد
+            ناگفته‌هایی که گفتنش دشوار است
+            ناگفته‌هایی سرشار از عشق و جنون
+            و کلماتی از جنس سکوت
+            <span class="verse-source">شعر «از نگاهم تو بخوان» — کتاب هیچ در هیچ</span>
+          </blockquote>
+          <blockquote class="verse">
+            گاهی اوقات واسه حفظ ارزش و زیبایی یه شخص، یه چیز یا یه مکان، بهتره واستی عقب و فقط از دور تماشا کنی…
+            <span class="verse-source">یادداشت پیوست در صفحه «از نگاهم تو بخوان»</span>
+          </blockquote>
+        </div>
+
+        <div class="artwork-frame">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <path d="M 30 130 Q 48 65 66 130 T 102 130 Q 116 98 130 130" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+            <line x1="130" y1="130" x2="230" y2="130" stroke="var(--secondary)" stroke-width="2"/>
+            <line x1="130" y1="60" x2="130" y2="200" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="130" cy="130" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="150" y1="108" x2="215" y2="108" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="150" y1="152" x2="215" y2="152" stroke="var(--outline-variant)" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEMATIC MATRIX & POEM ARCHIVE -->
+    <section id="thematic-atlas" class="chapter reveal" aria-labelledby="atlas-heading">
+      <div class="section-head">
+        <span class="kicker">نقشه مستند آثار کتاب</span>
+        <h2 id="atlas-heading">اطلس پیوند اشعار و محورهای پنج‌گانه</h2>
+        <p class="section-subtitle">بر هر سروده یا قطعه کلیک کنید تا متن ثبت‌شده آن و نسبت دقیقش با محورهای کتاب نمایش داده شود</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="پالایش اشعار بر اساس محور">
+        <button type="button" class="btn btn-active" id="atlas-filter-all" onclick="filterAtlas('all')">همه آثار مستند (۱۴)</button>
+        <button type="button" class="btn" id="atlas-filter-social" onclick="filterAtlas('social')">نقد اجتماعی</button>
+        <button type="button" class="btn" id="atlas-filter-nothing" onclick="filterAtlas('nothing')">مفهوم هیچ</button>
+        <button type="button" class="btn" id="atlas-filter-heart" onclick="filterAtlas('heart')">عقل و دل</button>
+        <button type="button" class="btn" id="atlas-filter-lonely" onclick="filterAtlas('lonely')">تنهایی در جمع</button>
+        <button type="button" class="btn" id="atlas-filter-silence" onclick="filterAtlas('silence')">کارکرد سکوت</button>
+      </div>
+
+      <div class="matrix-layout">
+        <div class="matrix-table-wrap">
+          <table class="poem-matrix">
+            <thead>
+              <tr>
+                <th>عنوان اثر</th>
+                <th>اجتماعی</th>
+                <th>هیچ</th>
+                <th>عقل و دل</th>
+                <th>تنهایی</th>
+                <th>سکوت</th>
+              </tr>
+            </thead>
+            <tbody id="atlas-tbody"></tbody>
+          </table>
+        </div>
+
+        <aside id="atlas-detail" class="detail-box" aria-live="polite"></aside>
+      </div>
+
+      <div class="ruled">
+        <div class="section-head section-head--compact">
+          <span class="kicker">فهرست تکمیلی عناوین ثبت‌شده کتاب در کتابراه و شعرناب</span>
+        </div>
+        <div class="toc-chips">
+          <span class="tag">دنیای من</span>
+          <span class="tag">اعتیاد</span>
+          <span class="tag">دوران کودکی</span>
+          <span class="tag">اولین‌ها</span>
+          <span class="tag">بیهودگی</span>
+          <span class="tag">باران</span>
+          <span class="tag">آدم‌های آرام</span>
+          <span class="tag">از تو ممنونم</span>
+          <span class="tag">تنهایی</span>
+          <span class="tag">و سر انجام…</span>
+          <span class="tag">بعضی‌ها</span>
+          <span class="tag">چه بگویم</span>
+          <span class="tag">زیباست آزادی</span>
+          <span class="tag">ببار باران</span>
+          <span class="tag">گذشت زمان</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p>مستند به متن کتاب «هیچ در هیچ» اثر پیمان بهجتی (انتشارات گنجور، چاپ اول ۱۴۰۰، شابک <bdi dir="ltr">978-622-7621-69-3</bdi>)</p>
+      <p>مآخذ کمکی و ثبت‌نام اشعار: داده‌های کتابشناسی ملی (فیپا)، پایگاه شعر نو، پایگاه شعرناب، معرفی کتاب طاقچه و کتابراه.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 0,
+        tabTitle: `۱. کلیت اثر`,
+        kicker: `فصل اول · معرفی کتاب`,
+        title: `«هیچ در هیچ»: آینه دو وجه رنج انسان معاصر`,
+        points: [
+          `مجموعه شعر معاصر (نیمائی، غزل، دوبیتی) و قطعات ادبی اثر پیمان بهجتی، منتشرشده در سال ۱۴۰۰ توسط نشر گنجور.`,
+          `نگاه شاعر بر دو محور استوار است: نقد صریح نابرابری و ابتذال اجتماعی از یک سو، و بازیابی عواطف انسانِ گم‌شده در زندگی ماشینی از سوی دیگر.`,
+          `بیانیه شخصیتی شاعر — «بیزاری از قانون جنگل؛ بخور تا خورده نشی» — کلیدِ فهم لحن معترض و در عین حال همدل اوست.`
+        ],
+        verse: `این مرد از قانون جنگل بیزار است؛ قانونی که می‌گوید بخور تا خورده نشی…`,
+        source: `معرفی رسمی شاعر در شعرناب`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <rect x="25" y="25" width="230" height="230" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="33" y="33" width="214" height="214" fill="none" stroke="var(--outline-variant)" stroke-width="0.8"/>
+          <circle cx="140" cy="140" r="68" fill="none" stroke="var(--primary)" stroke-width="1.6"/>
+          <circle cx="140" cy="140" r="32" fill="var(--primary)" opacity="0.15"/>
+          <line x1="60" y1="140" x2="220" y2="140" stroke="var(--secondary)" stroke-width="1.4"/>
+          <line x1="140" y1="60" x2="140" y2="220" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="140" cy="140" r="6" fill="var(--primary)"/>
+        </svg>`
+      },
+      {
+        id: 1,
+        tabTitle: `۲. نقد اجتماعی`,
+        kicker: `فصل دوم · نقد اجتماعی`,
+        title: `از دفتر حضور و غیاب تا «هنرِ انسان ماندن»`,
+        points: [
+          `در قطعه حضور و غیاب، ارزش‌های آرمانی (آرامش، رفاه، عدالت) «غایب» و بحران‌های زیست روزمره (جنگ، فقر، اعتیاد، بیکاری، دروغ) «حاضر» ثبت می‌شوند.`,
+          `در شعر «حاج آقا»، تصویر عریان کودک زباله‌گرد بی‌هیچ تعارف شاعرانه در برابر وجدان مخاطب قرار می‌گیرد.`,
+          `در «هنر امروز»، انسان ماندن در میان بی‌انسانیتیِ فراگیر، والاترین هنر عصر حاضر شمرده می‌شود.`
+        ],
+        verse: `معلم وارد کلاس شد / دفتر حضور غیابش را باز کرد: آرامش غایب، رفاه غایب، جنگ حاضر، فقر حاضر، عدالت غایب…`,
+        source: `گزیده کتاب در کتابراه`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <rect x="45" y="45" width="190" height="190" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="70" y1="90" x2="155" y2="90" stroke="var(--secondary)" stroke-width="2"/>
+          <circle cx="188" cy="90" r="7" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="70" y1="135" x2="155" y2="135" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="188" cy="135" r="7" fill="var(--primary)"/>
+          <line x1="70" y1="180" x2="155" y2="180" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="188" cy="180" r="7" fill="var(--primary)"/>
+        </svg>`
+      },
+      {
+        id: 2,
+        tabTitle: `۳. مفهوم «هیچ»`,
+        kicker: `فصل سوم · مفهوم هیچ`,
+        title: `هبوطِ زمینی و تقابل با زندگی ماشینی`,
+        points: [
+          `عنوان «هیچ در هیچ» به حس تودرتوی بی‌پناهی انسان در تبعیدگاه زمین بازمی‌گردد («هبوطیان»: زمینی که در آن امیدی به پرواز نیست).`,
+          `عناوینی چون «بیهودگی» در فهرست کتاب از فرسودگیِ زیست مدرن در چنبره ماشین و روزمرگی حکایت دارد.`,
+          `پاسخ شاعر به این خلأ در «لبخندِ معنادار» (بازاندیشی در مرز عقل و جنون) و «کوچکِ بزرگ» (پناه بردن به کودک درون) نهفته است.`
+        ],
+        verse: `و انسان‌ها هبوطیانی هستند / که تبعیدگاهشان زمین است / زمینی که در آن امیدی به پرواز و رهایی نیست`,
+        source: `شعر «هبوطیان» — صفحه کتاب`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <circle cx="140" cy="140" r="90" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <circle cx="140" cy="140" r="62" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="140" cy="140" r="34" fill="none" stroke="var(--primary)" stroke-width="1.6"/>
+          <path d="M 98 138 Q 119 106 140 138 Q 161 106 182 138" fill="none" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="45" y1="220" x2="235" y2="220" stroke="var(--on-surface)" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 3,
+        tabTitle: `۴. عقل و دل`,
+        kicker: `فصل چهارم · نبرد عقل و دل`,
+        title: `خشمِ منطق بر قلب و نقدِ بهانه‌گیری از تقدیر`,
+        points: [
+          `در «نبرد عقل و دل»، شاعر با لحنی معترض قلبش را به انجام کار زیستی خود (خون‌رسانی) فرامی‌خواند، اما اعتراف می‌کند که دل زیر بار منطق نمی‌رود.`,
+          `در قطعه تغزلی هوشیاری، حتی اگر عقل با آرامش حکم جدایی بدهد، «دل تاب ندارد» و عقل را به باد می‌دهد.`,
+          `در «دوست داشته شدن»، عشق به بلوغ اخلاقی می‌رسد: شاعر تقصیر خطاهای انسانی (ناسازگاری، تعجیل، رها کردن) را از گردن تقدیر برمی‌دارد.`
+        ],
+        verse: `گاهی چنان از قلب خود خشمگین می‌شوم که می‌خواهم بر سرش فریاد بزنم… اما افسوس که قلب است و منطق ندارد`,
+        source: `شعر «نبرد عقل و دل» — کتاب هیچ در هیچ`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <polygon points="140,42 224,140 140,238 56,140" fill="none" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <path d="M 140 198 C 80 160 68 112 100 90 C 118 78 135 94 140 108 C 145 94 162 78 180 90 C 212 112 200 160 140 198 Z" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="140" cy="140" r="6" fill="var(--secondary)"/>
+        </svg>`
+      },
+      {
+        id: 4,
+        tabTitle: `۵. تنهایی در جمع`,
+        kicker: `فصل پنجم · تنهایی در میان جمع`,
+        title: `غربت در شهر خویش و مکثِ ناگهانی در کانون محفل`,
+        points: [
+          `در شعر «غربت»، بیگانگی به دوری مکانی وابسته نیست: آدمی در میان همهمه هم‌شهریانش، زمانی که از یاد رفته یا دیده‌ای آشنا نمی‌بیند، غریب است.`,
+          `در قطعه «فریادی بی‌صدا»، تنهایی در اوجِ حضور اجتماعی رخ می‌دهد: حتی آن کسی که پایه و گرداننده جمع است، ممکن است ناگهان در خنده جمع به یک نقطه خیره شود.`,
+          `این تنهاییِ درونی در غزل «کورم ولی بینا» نیز با شکایت از ناپیدایی و نادیده‌گرفته‌شدنِ درونی پیوند می‌خورد.`
+        ],
+        verse: `آدمی در شهر خودش هم غریب است گاهی… / مدلش فرق دارد، اما به نظر من این هم یک نوع تنهایی است؛ تنها بودن در جمع`,
+        source: `تلفیق از شعر «غربت» و قطعه «فریادی بی‌صدا»`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <circle cx="140" cy="52" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="202" cy="78" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="228" cy="140" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="202" cy="202" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="140" cy="228" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="78" cy="202" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="52" cy="140" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="78" cy="78" r="10" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="140" cy="140" r="15" fill="var(--primary)"/>
+        </svg>`
+      },
+      {
+        id: 5,
+        tabTitle: `۶. کارکرد سکوت`,
+        kicker: `فصل ششم · کارکرد سکوت`,
+        title: `از «کلماتی از جنس سکوت» تا وقارِ تماشا از دور`,
+        points: [
+          `کارکرد نخست (بیانی): در «فریادی بی‌صدا»، سکوت هم‌ترازِ فریاد، اشک و قلم به عنوان زبان بیان اندوهی است که جمله‌ای برای وصفش نیست.`,
+          `کارکرد دوم (عاشقانه): در «از نگاهم تو بخوان»، چشم‌ها حامل «کلماتی از جنس سکوت» هستند؛ جایی که سخن گفتن دشوار است.`,
+          `کارکرد سوم (اخلاقی-حفاظتی): در پیوست کتاب، سکوت و فاصله گرفتن از دور برای پاسداشت ارزش و زیبایی یک شخص یا مکان تجویز می‌شود.`
+        ],
+        verse: `ناگفته‌هایی سرشار از عشق و جنون / و کلماتی از جنس سکوت`,
+        source: `شعر «از نگاهم تو بخوان» — کتاب هیچ در هیچ`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <path d="M 35 140 Q 53 75 71 140 T 107 140 Q 123 108 140 140" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="140" y1="140" x2="245" y2="140" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="140" y1="65" x2="140" y2="215" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="140" cy="140" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="1.6"/>
+        </svg>`
+      },
+      {
+        id: 6,
+        tabTitle: `۷. جمع‌بندی`,
+        kicker: `فصل هفتم · برآیند سبک‌شناختی`,
+        title: `چرا «هیچ در هیچ» با خواننده معاصر ارتباط می‌گیرد؟`,
+        points: [
+          `زبان نرم، روان و دور از پیچیدگی‌های تصنعی که به دل‌نوشته و روایت محاوره‌ای نزدیک می‌شود و از فرم‌های کلاسیک و نیمائی بهره می‌برد.`,
+          `پیوند ارگانیک میان درد جمعی (فقر و بی‌عدالتی) و درد فردی (تنهایی در محفل و ناکامی عاشقانه) بدون گسست لحن.`,
+          `شعر در این کتاب نه تزیین ادبی، بلکه مرهمی برای جان زخم‌خورده و دعوتی به دیدن و شنیدن سکوت‌های روزمره است.`
+        ],
+        verse: `یکی دردش را با فریاد نشان می‌دهد، یکی با سکوت، یکی با اشک، دیگری هم با قلم…`,
+        source: `قطعه «فریادی بی‌صدا» — کتاب هیچ در هیچ`,
+        svg: `<svg viewBox="0 0 280 280" aria-hidden="true">
+          <circle cx="140" cy="140" r="88" fill="none" stroke="var(--outline)" stroke-width="1"/>
+          <circle cx="140" cy="95" r="36" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="102" cy="164" r="36" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+          <circle cx="178" cy="164" r="36" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="140" cy="140" r="5" fill="var(--primary)"/>
+        </svg>`
+      }
+    ];
+
+    const ROLLCALL_ITEMS = [
+      { label: `آرامش`, status: `غایب`, type: `absent` },
+      { label: `رفاه`, status: `غایب`, type: `absent` },
+      { label: `عدالت`, status: `غایب`, type: `absent` },
+      { label: `جنگ`, status: `حاضر`, type: `present` },
+      { label: `فقر`, status: `حاضر`, type: `present` },
+      { label: `اعتیاد`, status: `حاضر`, type: `present` },
+      { label: `بیکاری`, status: `حاضر`, type: `present` },
+      { label: `دروغ`, status: `حاضر`, type: `present` }
+    ];
+
+    const MIND_HEART_STAGES = [
+      {
+        title: `۱. توبیخِ فیزیولوژیک قلب — شعر «نبرد عقل و دل»`,
+        note: `راوی با لحنی طنزآمیز اما مستأصل سعی می‌کند قلب را به جایگاه اندامی بی‌احساس تقلیل دهد؛ تلاشی که پیشاپیش شکست‌خورده است.`,
+        verse: `گاهی چنان از قلب خود خشمگین می‌شوم
+که می‌خواهم بر سرش فــریـــــاد بزنم و بگویم:
+بس است دیگر!
+وظیفه‌ات را انجام بده!
+خون را به اندامم برسان و در کارهایی که به تو مربوط نیست دخالت نکن!!!
+اما افسوس که قلب است و منطق ندارد
+حرف‌هایم به خرجش نخواهد رفت`,
+        source: `شعر «نبرد عقل و دل» — کتاب هیچ در هیچ`
+      },
+      {
+        title: `۲. شکستِ هوشیاری و غلبه جنون — قطعه منثور کتاب`,
+        note: `عقل با خونسردی شرط فراق را می‌پذیرد، اما «دل» با نقض همه قرارها، جای عقل و هوشیاری را به جنون می‌سپارد.`,
+        verse: `هوشیار بودم و با منطق و عقل گفتم: گر روزی هوای سفرت بود برو، ما را ز فراقت نباشد باکی؛ اما لاکردار آدمیزاد است دگر، دل دارد و دل تاب ندارد. گاهی اصلاً دل را چه به منطق! چه به قول! دل اگر منطق داشت که نامش دل نبود! جانا، غیبتت طولانی شد؛ آن که به خاطر داری مجنون شده است! عقلش رفته به باد!`,
+        source: `گزیده کتاب در معرفی طاقچه`
+      },
+      {
+        title: `۳. مسئولیت اخلاقی به جای تقدیرگرایی — «دوست داشته شدن»`,
+        note: `بهجتی از دایره ناله عاشقانه فراتر می‌رود و شکست را به انتخاب‌ها و شتاب‌زدگی‌های فردی پیوند می‌زند.`,
+        verse: `آنجا که باید مدارا می‌کردی، ناسازگار بودی
+آنجا که باید صبر می‌کردی، تعجیل کردی
+آنجا که باید نگه می‌داشتی، رها کردی
+دیدی؟!
+همیشه هم تقصیر قسمت نیست
+قصورت را پای تقدیر نگذار`,
+        source: `قطعه پایانی صفحه «دوست داشته شدن» — کتاب هیچ در هیچ`
+      },
+      {
+        title: `۴. حسرتِ شبِ بی‌خیال — دوبیتی «دلِ بی‌غم»`,
+        note: `در سوی دیگرِ هیاهوی دل، آرزوی ساده‌ترین آرامش بشری یعنی خوابی آسوده بی‌خیالِ یار قد علم می‌کند.`,
+        verse: `خوشا آن کس که غم در دل ندارد
+تنی رنجور، خیال یار ندارد
+خوشا آن کس شب‌هنگام وقت خفتن
+سری آسوده و بی‌غصه دارد`,
+        source: `شعر «دلِ بی‌غم» — کتاب هیچ در هیچ`
+      }
+    ];
+
+    const ATLAS_POEMS = [
+      {
+        title: `دفتر حضور و غیاب`,
+        form: `قطعه اجتماعی`,
+        themes: { social: true, nothing: true, heart: false, lonely: false, silence: false },
+        excerpt: `معلم وارد کلاس شد / دفتر حضور غیابش را باز کرد / یک‌به‌یک خواند: آرامش غایب، رفاه غایب، جنگ حاضر، فقر حاضر، عدالت غایب، اعتیاد حاضر، بیکاری حاضر، دروغ حاضر.`,
+        analysis: `سند مرکزی نقد اجتماعی کتاب که فقدان امنیت و عدالت را در تقابل با حضور پررنگ بحران‌های اقتصادی و اخلاقی به تصویر می‌کشد.`
+      },
+      {
+        title: `حاج آقا`,
+        form: `شعر نیمائی`,
+        themes: { social: true, nothing: false, heart: false, lonely: false, silence: false },
+        excerpt: `کمی آن‌سوتر کودکی خردسال، با کیسه‌ای بر دوشش در میان انبوهی از زباله‌ها، دنبال تکه نانی می‌گردد…`,
+        analysis: `روایت عریان فاصله طبقاتی و فقر کودکان کار؛ نمونه‌ای از ورود بی‌واسطه بهجتی به رنج‌های عینی جامعه.`
+      },
+      {
+        title: `هنر امروز`,
+        form: `شعر کوتاه`,
+        themes: { social: true, nothing: false, heart: false, lonely: true, silence: false },
+        excerpt: `هنر اصلیِ امروزِ ما / زندگی کردن در کنار کسانی است که بویی از انسانیت نبرده‌اند / و تو کماکان انسان باقی مانده‌ای.`,
+        analysis: `پیوند اخلاق فردی و مقاومت اجتماعی: حفظ اصالت انسانی در محیطی آغشته به قانون جنگل.`
+      },
+      {
+        title: `هبوطیان`,
+        form: `شعر آزاد`,
+        themes: { social: false, nothing: true, heart: false, lonely: true, silence: false },
+        excerpt: `و انسان‌ها هبوطیانی هستند / که تبعیدگاهشان زمین است / زمینی که در آن امیدی به پرواز و رهایی نیست / و دیگر محکوم شده‌ای به زمینی بودن.`,
+        analysis: `هسته فلسفی عنوان «هیچ در هیچ»: توصیف زیست زمینی همچون تبعیدی بی‌رهایی.`
+      },
+      {
+        title: `لبخندِ معنادار`,
+        form: `شعر نیمائی`,
+        themes: { social: true, nothing: true, heart: false, lonely: false, silence: false },
+        excerpt: `درد آن زمان بیش گشت که خود را عاقل پنداشتند و گفتند ما دیوانه‌ایم!…`,
+        analysis: `نقد وارونگی ارزش‌ها و برچسب‌زنی عاقلان مدعی به کسانی که از نظم مسلط تبعیت نمی‌کنند.`
+      },
+      {
+        title: `کوچکِ بزرگ`,
+        form: `قطعه ادبی`,
+        themes: { social: false, nothing: true, heart: true, lonely: false, silence: false },
+        excerpt: `بزرگ باش، بزرگ بیاندیش و بزرگ‌منشانه رفتار کن / اما گاهی هم دستِ کودک درونت را بگیر و با او بازی کن / کودک است دیگر، هر چقدر هم بزرگ شود باز هم کودک است.`,
+        analysis: `پاسخ عاطفی به ازخودبیگانگی انسانِ گم‌شده در زندگی ماشینی و حفظ طراوت کودک درون.`
+      },
+      {
+        title: `نبرد عقل و دل`,
+        form: `شعر سپید`,
+        themes: { social: false, nothing: false, heart: true, lonely: false, silence: false },
+        excerpt: `گاهی چنان از قلب خود خشمگین می‌شوم که می‌خواهم بر سرش فریاد بزنم… خون را به اندامم برسان و در کارهایی که به تو مربوط نیست دخالت نکن!!! اما افسوس که قلب است و منطق ندارد.`,
+        analysis: `چهارچوب اصلی کشمکش عقلانیت کارکردگرا با شور سرکش دل عاشقانه.`
+      },
+      {
+        title: `هوشیاری و مجنون‌شدن`,
+        form: `نثر تغزلی`,
+        themes: { social: false, nothing: false, heart: true, lonely: false, silence: false },
+        excerpt: `هوشیار بودم و با منطق و عقل گفتم: گر روزی هوای سفرت بود برو… اما دل دارد و دل تاب ندارد، دل اگر منطق داشت که نامش دل نبود! عقلش رفته به باد!`,
+        analysis: `اعتراف به ناتوانی منطق در برابر دوری و استمرار حسرت عاشقانه.`
+      },
+      {
+        title: `دوست داشته شدن`,
+        form: `شعر و قطعه`,
+        themes: { social: false, nothing: false, heart: true, lonely: false, silence: false },
+        excerpt: `زیباتر از دوست داشتن، دوست داشته شدن است… آنجا که باید مدارا می‌کردی، ناسازگار بودی… همیشه هم تقصیر قسمت نیست، قصورت را پای تقدیر نگذار.`,
+        analysis: `گذار از تغزل صرف به مسئولیت‌پذیری فردی در روابط عاشقانه.`
+      },
+      {
+        title: `دلِ بی‌غم`,
+        form: `دوبیتی`,
+        themes: { social: false, nothing: false, heart: true, lonely: false, silence: false },
+        excerpt: `خوشا آن کس که غم در دل ندارد / تنی رنجور، خیال یار ندارد / خوشا آن کس شب‌هنگام وقت خفتن / سری آسوده و بی‌غصه دارد.`,
+        analysis: `بهره‌گیری از قالب سنتی برای بیان حسرت ساده‌ترین آرامش شبانه به دور از رنج عشق.`
+      },
+      {
+        title: `غربت`,
+        form: `شعر سپید`,
+        themes: { social: true, nothing: true, heart: false, lonely: true, silence: false },
+        excerpt: `غربت آن است که در شهر و دیار خویش / در میان همهمه‌ی آدم‌ها / دیده‌ای آشنا نیست در نظرت / آدمی در شهر خودش هم غریب است گاهی…`,
+        analysis: `تعریف مدرن از بیگانگی و تنهایی در محیط‌های آشنا و شلوغ.`
+      },
+      {
+        title: `فریادی بی‌صدا`,
+        form: `قطعه نثر`,
+        themes: { social: false, nothing: true, heart: false, lonely: true, silence: true },
+        excerpt: `یکی دردش را با فریاد نشان می‌دهد، یکی با سکوت، یکی با اشک، دیگری هم با قلم… ممکن است گرداننده‌ی جمع باشی که ناگهان مکث کنی و همه چیز را بی‌صدا ببینی… تنها بودن در جمع.`,
+        analysis: `پیوند عمیق تجربه تنهایی در کانون محفل با کارکرد بیانیِ سکوت.`
+      },
+      {
+        title: `از نگاهم تو بخوان`,
+        form: `شعر و یادداشت`,
+        themes: { social: false, nothing: false, heart: true, lonely: false, silence: true },
+        excerpt: `تو مرا گفتی از چشمانت بخوانم آنچه نمی‌گویی را… ناگفته‌هایی سرشار از عشق و جنون و کلماتی از جنس سکوت… گاهی واسه حفظ ارزش و زیبایی یه شخص بهتره واستی عقب و از دور تماشا کنی.`,
+        analysis: `تجسم دو کارکرد بنیادین سکوت: خوانش عاطفی از نگاه و پاسداشت زیبایی با فاصله گرفتن محترمانه.`
+      },
+      {
+        title: `کورم ولی بینا`,
+        form: `غزل`,
+        themes: { social: true, nothing: false, heart: false, lonely: true, silence: false },
+        excerpt: `یه آدمایی هستن نمی‌بینن ولی نابینا نیستن…`,
+        analysis: `تضاد میان بینایی ظاهری و کوری ادراکی انسان‌ها در شناخت رنج دیگران.`
+      }
+    ];
+
+    let currentSlide = 0;
+    let isFullscreen = false;
+    let currentAtlasFilter = `all`;
+    let selectedPoemIndex = 0;
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function(d) {
+        return map[Number(d)];
+      });
+    }
+
+    function renderSlideTabs() {
+      const tabsWrap = document.getElementById(`slide-tabs`);
+      if (!tabsWrap) return;
+      tabsWrap.innerHTML = SLIDES.map(function(s, idx) {
+        const selected = idx === currentSlide ? `true` : `false`;
+        return `<button type="button" class="slide-tab" role="tab" aria-selected="${selected}" onclick="goToSlide(${idx})">${s.tabTitle}</button>`;
+      }).join(``);
+    }
+
+    function renderSlide() {
+      const slide = SLIDES[currentSlide];
+      if (!slide) return;
+      const counter = document.getElementById(`slide-counter`);
+      const body = document.getElementById(`slide-body`);
+      const fill = document.getElementById(`slide-progress-fill`);
+      const prevBtn = document.getElementById(`btn-prev-slide`);
+      const nextBtn = document.getElementById(`btn-next-slide`);
+
+      if (counter) {
+        counter.textContent = `${toPersianDigits(currentSlide + 1)} / ${toPersianDigits(SLIDES.length)}`;
+      }
+      if (fill) {
+        const pct = ((currentSlide + 1) / SLIDES.length) * 100;
+        fill.style.width = `${pct}%`;
+      }
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentSlide === SLIDES.length - 1;
+
+      if (body) {
+        const pointsHtml = slide.points.map(function(p) {
+          return `<li>${p}</li>`;
+        }).join(``);
+
+        body.innerHTML = `
+          <div class="slide-text">
+            <span class="kicker">${slide.kicker}</span>
+            <h3>${slide.title}</h3>
+            <ul class="slide-points">${pointsHtml}</ul>
+            <blockquote class="verse">
+              ${slide.verse}
+              <span class="verse-source">${slide.source}</span>
+            </blockquote>
+          </div>
+          <div class="slide-visual">${slide.svg}</div>
+        `;
+      }
+      renderSlideTabs();
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      currentSlide = idx;
+      renderSlide();
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    function toggleDeckFullscreen() {
+      const container = document.getElementById(`deck-container`);
+      const btn = document.getElementById(`btn-fullscreen-slide`);
+      if (!container || !btn) return;
+      isFullscreen = !isFullscreen;
+      if (isFullscreen) {
+        container.classList.add(`deck-fullscreen`);
+        btn.textContent = `خروج از تمام‌صفحه`;
+      } else {
+        container.classList.remove(`deck-fullscreen`);
+        btn.textContent = `حالت تمام‌صفحه`;
+      }
+    }
+
+    function filterRollCall(mode) {
+      const grid = document.getElementById(`rollcall-grid`);
+      if (!grid) return;
+
+      const btnIds = [`rc-all`, `rc-absent`, `rc-present`];
+      btnIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`btn-active`);
+      });
+      const activeEl = document.getElementById(`rc-${mode}`);
+      if (activeEl) activeEl.classList.add(`btn-active`);
+
+      grid.innerHTML = ROLLCALL_ITEMS.map(function(item) {
+        const dimmed = mode !== `all` && item.type !== mode ? ` is-dimmed` : ``;
+        const statusCls = item.type === `absent` ? `ledger-status-absent` : `ledger-status-present`;
+        return `
+          <div class="ledger-item${dimmed}">
+            <span>${item.label}</span>
+            <span class="${statusCls}">${item.status}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function selectMindHeart(idx) {
+      const stage = document.getElementById(`mind-heart-stage`);
+      const item = MIND_HEART_STAGES[idx];
+      if (!stage || !item) return;
+
+      for (let i = 0; i < MIND_HEART_STAGES.length; i++) {
+        const tab = document.getElementById(`mh-tab-${i}`);
+        if (tab) {
+          if (i === idx) tab.classList.add(`btn-active`);
+          else tab.classList.remove(`btn-active`);
+        }
+      }
+
+      stage.innerHTML = `
+        <h3>${item.title}</h3>
+        <p class="muted-ink">${item.note}</p>
+        <blockquote class="verse">
+          ${item.verse}
+          <span class="verse-source">${item.source}</span>
+        </blockquote>
+      `;
+    }
+
+    function getFilteredPoems() {
+      return ATLAS_POEMS.map(function(poem, idx) {
+        return { poem: poem, originalIndex: idx };
+      }).filter(function(entry) {
+        if (currentAtlasFilter === `all`) return true;
+        return Boolean(entry.poem.themes[currentAtlasFilter]);
+      });
+    }
+
+    function renderAtlas() {
+      const tbody = document.getElementById(`atlas-tbody`);
+      const detail = document.getElementById(`atlas-detail`);
+      if (!tbody || !detail) return;
+
+      const rows = getFilteredPoems();
+      if (rows.length === 0) return;
+
+      const selectedStillVisible = rows.some(function(r) {
+        return r.originalIndex === selectedPoemIndex;
+      });
+      if (!selectedStillVisible) {
+        selectedPoemIndex = rows[0].originalIndex;
+      }
+
+      function markCell(active) {
+        return active
+          ? `<span class="dot-mark" aria-label="دارد"></span>`
+          : `<span class="dot-empty" aria-label="ندارد"></span>`;
+      }
+
+      tbody.innerHTML = rows.map(function(entry) {
+        const p = entry.poem;
+        const isActive = entry.originalIndex === selectedPoemIndex ? ` class="matrix-active"` : ``;
+        return `
+          <tr${isActive}>
+            <td>
+              <button type="button" class="matrix-row-btn" onclick="selectAtlasPoem(${entry.originalIndex})">
+                <span>${p.title}</span>
+              </button>
+            </td>
+            <td>${markCell(p.themes.social)}</td>
+            <td>${markCell(p.themes.nothing)}</td>
+            <td>${markCell(p.themes.heart)}</td>
+            <td>${markCell(p.themes.lonely)}</td>
+            <td>${markCell(p.themes.silence)}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      const activePoem = ATLAS_POEMS[selectedPoemIndex];
+      if (!activePoem) return;
+
+      const themeLabels = [];
+      if (activePoem.themes.social) themeLabels.push(`نقد اجتماعی`);
+      if (activePoem.themes.nothing) themeLabels.push(`مفهوم هیچ`);
+      if (activePoem.themes.heart) themeLabels.push(`نبرد عقل و دل`);
+      if (activePoem.themes.lonely) themeLabels.push(`تنهایی در جمع`);
+      if (activePoem.themes.silence) themeLabels.push(`کارکرد سکوت`);
+
+      const tagsHtml = themeLabels.map(function(lbl) {
+        return `<span class="tag">${lbl}</span>`;
+      }).join(``);
+
+      detail.innerHTML = `
+        <span class="kicker">${activePoem.form}</span>
+        <h3>${activePoem.title}</h3>
+        <div class="filter-row">${tagsHtml}</div>
+        <blockquote class="verse">${activePoem.excerpt}</blockquote>
+        <p>${activePoem.analysis}</p>
+      `;
+    }
+
+    function filterAtlas(filterKey) {
+      currentAtlasFilter = filterKey;
+      const keys = [`all`, `social`, `nothing`, `heart`, `lonely`, `silence`];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`atlas-filter-${k}`);
+        if (btn) {
+          if (k === filterKey) btn.classList.add(`btn-active`);
+          else btn.classList.remove(`btn-active`);
+        }
+      });
+      renderAtlas();
+    }
+
+    function selectAtlasPoem(idx) {
+      selectedPoemIndex = idx;
+      renderAtlas();
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape` && isFullscreen) {
+        toggleDeckFullscreen();
+        return;
+      }
+      const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+      if (activeTag === `INPUT` || activeTag === `TEXTAREA`) return;
+
+      if (e.key === `ArrowLeft`) {
+        changeSlide(1);
+      } else if (e.key === `ArrowRight`) {
+        changeSlide(-1);
+      }
+    });
+
+    (function initPage() {
+      renderSlide();
+      filterRollCall(`all`);
+      selectMindHeart(0);
+      renderAtlas();
+
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function(el) {
+          el.classList.add(`is-visible`);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
